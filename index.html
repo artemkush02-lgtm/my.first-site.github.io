@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Артем Кушнарев — Начинающий AI-разработчик</title>
+
+  <style> 
+    /* --- Переменные цветов (светлая тема) --- */
+    :root {
+      --bg: #f6f7fb;
+      --card: #ffffff;
+      --text: #1d2230;
+      --muted: #5c6470;
+      --accent: #6c5ce7;
+      --accent-soft: rgba(108, 92, 231, 0.12);
+      --border: #e6e8ef;
+      --shadow: 0 10px 30px rgba(29, 34, 48, 0.08);
+    }
+
+    /* --- Переменные цветов (тёмная тема) --- */
+    html.dark {
+      --bg: #12141c;
+      --card: #1c1f2a;
+      --text: #f0f1f6;
+      --muted: #9aa1ae;
+      --accent: #8b7cf7;
+      --accent-soft: rgba(139, 124, 247, 0.16);
+      --border: #2a2e3d;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    /* --- Базовые стили --- */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Segoe UI", "Inter", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.3s, color 0.3s;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* --- Шапка --- */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+    }
+    .logo {
+      font-weight: 700;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .nav-links { display: flex; gap: 22px; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 15px;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 18px;
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .theme-btn:hover { transform: rotate(-15deg) scale(1.1); }
+
+    /* --- Первый экран --- */
+    .hero {
+      min-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding-top: 80px; /* Чтобы шапка не перекрывала контент */
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #2ecc71;
+      animation: pulse 1.6s infinite;
+    }
+    @keyframes pulse {
+      0%   { box-shadow: 0 0 0 0 rgba(46, 204, 113, 0.5); }
+      70%  { box-shadow: 0 0 0 8px rgba(46, 204, 113, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(46, 204, 113, 0); }
+    }
+    .hero h1 {
+      font-size: clamp(38px, 7vw, 64px);
+      line-height: 1.15;
+      margin: 18px 0 10px;
+    }
+    .hero .subtitle {
+      font-size: clamp(18px, 3vw, 24px);
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+    .hero .subtitle strong { color: var(--accent); }
+    .hero p {
+      max-width: 560px;
+      margin: 0 auto 28px;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    /* --- Кнопки --- */
+    .btn {
+      display: inline-block;
+      padding: 13px 28px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 8px 20px var(--accent-soft);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .hero-btns {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* --- Секции --- */
+    section { padding: 80px 0; }
+    .section-title {
+      font-size: clamp(26px, 4vw, 36px);
+      margin-bottom: 8px;
+    }
+    .section-sub {
+      color: var(--muted);
+      margin-bottom: 40px;
+    }
+
+    /* --- Карточки --- */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow);
+    }
+    .card .icon {
+      font-size: 34px;
+      margin-bottom: 12px;
+    }
+    .card h3 { margin-bottom: 8px; }
+    .card p {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 16px;
+    }
+    .tags { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tag {
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* --- Проект --- */
+    .project {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      max-width: 560px;
+    }
+    .project .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      color: #2563eb;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    /* --- Контакты --- */
+    .contact-links {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* --- Анимация появления блоков --- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* --- Круглое фото на первом экране --- */
+    .hero-photo {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      margin: 0 auto 24px;
+      border: 4px solid var(--accent);
+      box-shadow: 0 10px 30px var(--accent-soft);
+      transition: transform 0.3s;
+    }
+    .hero-photo:hover { transform: scale(1.05); }
+
+    /* --- Адаптив для телефона --- */
+    @media (max-width: 760px) {
+      .grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .btn { width: 100%; text-align: center; }
+      .hero-btns { width: 100%; }
+      section { padding: 56px 0; }
+      .hero { padding-top: 60px; } /* Чуть меньше отступ на мобильных */
+      .hero-photo { width: 160px; height: 160px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ============ HTML: ШАПКА ============ -->
+  <header>
+    <div class="container nav">
+      <a class="logo" href="#top">Артем.dev</a>
+      <nav class="nav-links">
+        <a href="#about">Обо мне</a>
+        <a href="#skills">Навыки</a>
+        <a href="#projects">Проекты</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <button class="theme-btn" id="themeBtn" title="Переключить тему">🌙</button>
+    </div>
+  </header>
+
+  <!-- ============ HTML: ПЕРВЫЙ ЭКРАН ============ -->
+  <section class="hero" id="top"> 
+    <div class="container">
+      <!-- Замени photo.jpg на имя твоего файла или используй ссылку из интернета -->
+      <img class="hero-photo" src="photo.jpg" alt="Моя фотография">
+      
+      <span class="badge">
+        <span class="dot"></span> В разработке
+      </span>
+      
+      <h1>Привет, я Артем Кушнарев</h1>
+      <p class="subtitle">Начинающий <strong>AI-разработчик</strong></p>
+      <p>
+        Изучаю программирование и искусственный интеллект. Верю, что лучшие проекты
+        начинаются с простого первого шага — и этот сайт как раз такой шаг.
+      </p>
+      <div class="hero-btns">
+        <a class="btn btn-primary" href="#projects">Мои проекты</a>
+        <a class="btn btn-outline" href="#contacts">Написать мне</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HTML: ОБО МНЕ ============ -->
+  <section id="about">
+    <div class="container">
+      <div class="reveal">
+        <h2 class="section-title">Обо мне</h2>
+        <p class="section-sub">
+          Меня зовут Артем Кушнарев. Я только начинаю путь в разработке, но уже понимаю,
+          куда хочу двигаться: в мир искусственного интеллекта. Хочу стать хорошим программистом, делать сайты, игры, в будущем обучать этому людей.  
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HTML: ЧТО Я ХОЧУ НАУЧИТЬСЯ СОЗДАВАТЬ ============ -->
+  <section id="skills">
+    <div class="container">
+      <div class="reveal">
+        <h2 class="section-title">Что я хочу научиться создавать</h2>
+        <p class="section-sub">Три направления, которые мне особенно интересны на старте пути.</p>
+      </div>
+      <div class="grid">
+        <div class="card reveal">
+          <div class="icon">🌐</div>
+          <h3>Сайты</h3>
+          <p>Аккуратные и быстрые страницы: от личного портфолио до небольших веб-сервисов.</p>
+          <div class="tags">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">JavaScript</span>
+          </div>
+        </div>
+        <div class="card reveal">
+          <div class="icon">🎮</div> <!-- Поменяла иконку на игровую, так как речь про игры -->
+          <h3>Игры</h3>
+          <p>Хочу создавать простые браузерные игры, изучать игровые движки и логику взаимодействия.</p>
+          <div class="tags">
+            <span class="tag">JS Canvas</span>
+            <span class="tag">Unity</span>
+            <span class="tag">Логика</span>
+          </div>
+        </div>
+        <div class="card reveal">
+          <div class="icon">🧠</div>
+          <h3>AI-приложения</h3>
+          <p>Инструменты с искусственным интеллектом: чат-ассистенты, генераторы текстов и умные сервисы.</p>
+          <div class="tags">
+            <span class="tag">LLM</span>
+            <span class="tag">ML</span>
+            <span class="tag">Нейросети</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<!-- ============ HTML: Посмотреть, что я сделал ============ -->
+<section id="projects">
+  <div class="container">
+    <div class="reveal">
+      <h2 class="section-title">Посмотреть, что я сделал</h2>
+      <p class="section-sub">Пока их немного — но каждый был важным шагом.</p>
+    </div>
+    <div class="project reveal">
+      <div class="icon">🚀</div>
+      <div class="status"><span class="dot"></span> Завершён</div>
+      <h3>Мой первый сайт</h3>
+      <p>
+        Одностраничный сайт-портфолио — та самая страница, на которой вы сейчас находитесь.
+        Собран на чистых HTML, CSS и JavaScript, с тёмной темой и адаптивной вёрсткой.
+      </p>
+      <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HTML: КОНТАКТЫ ============ -->
+<section id="contacts">
+  <div class="container reveal">
+    <h2 class="section-title">Как со мной связаться</h2>
+    <p class="section-sub">Буду рад(а) обратной связи, совету или просто знакомству:</p>
+    <div class="contact-links">
+      <a class="btn btn-primary" href="mailto:artem.kush02@gmail.com">✉️ Почта</a>
+      <a class="btn btn-outline" href="https://t.me/@RZV0202" target="_blank">✈️ Telegram</a>
+      <a class="btn btn-outline" href="https://github.com/ВАШ_НИК" target="_blank">🐙 GitHub</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HTML: ПОДВАЛ ============ -->
+<footer>
+  <div class="container">
+    © 2026 Артем Кушнарев · Сделано с любопытством и небольшим количеством кофе
+  </div>
+</footer>
+
+<!-- ============ JAVASCRIPT: ВСЯ ЛОГИКА ЗДЕСЬ ============ -->
+<script> document.documentElement.classList.add("js");
+
+  // 1. Переключение светлой и тёмной темы
+  var themeBtn = document.getElementById("themeBtn");
+
+  themeBtn.addEventListener("click", function () {
+    document.documentElement.classList.toggle("dark");
+
+    // Меняем иконку и запоминаем выбор в браузере
+    if (document.documentElement.classList.contains("dark")) {
+      themeBtn.textContent = "☀️";
+      localStorage.setItem("theme", "dark");
+    } else {
+      themeBtn.textContent = "🌙";
+      localStorage.setItem("theme", "light");
+    }
+  });
+
+  // Восстанавливаем сохранённую тему при загрузке страницы
+  if (localStorage.getItem("theme") === "dark") {
+    document.documentElement.classList.add("dark");
+    themeBtn.textContent = "☀️";
+  }
+
+  // 2. Плавное появление блоков при прокрутке
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll(".reveal").forEach(function (el) {
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
+ 
